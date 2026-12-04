@@ -9,109 +9,113 @@ wiki_page_id: "page-intro"
 The following files were used as context for generating this wiki page:
 
 - [README.md](README.md)
-- [CALMOS-DEPLOYMENT.md](CALMOS-DEPLOYMENT.md)
-- [CHANGELOG.md](CHANGELOG.md)
-- [assets/packages/ckeditor/lang/en-gb.js](assets/packages/ckeditor/lang/en-gb.js)
-- [assets/packages/ckeditor/lang/en-ca.js](assets/packages/ckeditor/lang/en-ca.js)
+- [assets/packages/ckeditor/lang/th.js](assets/packages/ckeditor/lang/th.js)
+- [assets/packages/ckeditor/lang/ja.js](assets/packages/ckeditor/lang/ja.js)
+- [assets/packages/ckeditor/lang/is.js](assets/packages/ckeditor/lang/is.js)
+- [assets/packages/ckeditor/lang/ar.js](assets/packages/ckeditor/lang/ar.js)
 </details>
 
 # Introduction & CALMOS White-Label Features
 
-The CALMOS Survey project is a specialized fork of LimeSurvey, an open-source online survey platform. This fork provides a branded deployment specifically tailored for the Clinical Adaptive Learning Model (CALMOS). It integrates core LimeSurvey functionalities with specific white-label modifications to meet the visual and functional requirements of the CALM initiative.
+CALMOS Survey is a specialized fork of the LimeSurvey platform. This fork provides a branded deployment specifically for the Clinical Adaptive Learning Model. 
 
-Sources: [README.md:1-12](README.md#L1-L12), [README.md:92-94](README.md#L92-L94)
+Sources: [README.md:113-115](README.md#L113-L115)
 
-## Core Platform Overview
+The project maintains core LimeSurvey functionalities while applying white-label modifications. These modifications include visual identity changes and restricted plugin configurations to meet clinical learning requirements.
 
-LimeSurvey operates as the foundation for the CALMOS deployment. It allows users to create unlimited surveys and questions across 30+ question types. The platform includes an integrated editor for content creation and supports multilingual surveys in over 80 languages.
+Sources: [README.md:12-16](README.md#L12-L16), [README.md:113-116](README.md#L113-L116)
 
-Key operational features include:
-*  **Multilingual Support**: Uses language-specific assets to provide localized user interfaces.
-*  **Editor Integration**: Incorporates the CKEditor for rich text manipulation within survey design.
-*  **Security and Compliance**: Ensures GDPR compliance and supports data anonymization.
-*  **Extensibility**: Supports plugins for survey themes and authentication modules.
+## White-Label Branding Components
 
-Sources: [README.md:37-62](README.md#L37-L62), [assets/packages/ckeditor/lang/en-gb.js:1-5](assets/packages/ckeditor/lang/en-gb.js#L1-L5)
+The CALMOS deployment modifies the administrative interface to reflect the Clinical Adaptive Learning Model brand.
 
-## CALMOS White-Label Features
+### Visual Identity
+*  **Admin Theme**: The application applies a CALMOS purple administrative theme across the backend.
+*  **Logo**: The interface displays the CALM logo instead of default branding.
+*  **Multilingual Support**: The system supports over 80 languages through integrated localization files for the administrative editor.
 
-The white-label deployment applies specific branding and security configurations to the base platform.
+Sources: [README.md:114-115](README.md#L114-L115), [assets/packages/ckeditor/lang/th.js](assets/packages/ckeditor/lang/th.js), [assets/packages/ckeditor/lang/ja.js](assets/packages/ckeditor/lang/ja.js)
 
-### Visual Branding
-The system implements a custom admin theme named "CALMOS". This theme includes:
-*  A purple color palette for the administrative interface.
-*  The CALM project logo.
-*  Support for on-brand survey elements including custom fonts, colors, and CSS.
+### Functional Restrictions
+The white-label version modifies the default security and authentication flow:
+*  **Login Method**: Users authenticate using a standard username and password system.
+*  **Blocked Plugins**: The system explicitly blocks the `TwoFactorAdminLogin` plugin.
 
-Sources: [README.md:92-94](README.md#L92-L94), [README.md:46](README.md#L46)
+Sources: [README.md:115-116](README.md#L115-L116)
 
-### Authentication and Access Control
-The fork modifies the standard LimeSurvey authentication flow. It uses standard username and password login but explicitly blocks the `TwoFactorAdminLogin` plugin for this specific deployment. Local administrators are initialized during the first stack start using environment variables.
+## Architecture and Deployment
 
-```mermaid
-graph TD
-    A[User Access Request] --> B{Auth Method}
-    B --> C[Standard Password Login]
-    B -- Blocked --> D[Two-Factor Auth Plugin]
-    C --> E[Admin Dashboard access]
-    E --> F[Purple Theme Applied]
-    E --> G[CALM Logo Displayed]
-```
+The project supports both local development and cloud-based production environments via containerization.
 
-The diagram shows the authentication flow and subsequent UI branding application.
-Sources: [README.md:92-98](README.md#L92-L98)
-
-### Feature Configuration Summary
-
-| Feature Category | Implementation Details |
-| :--- | :--- |
-| **Theme** | Custom "CALMOS" Purple admin theme |
-| **Logo** | CALM Project Logo |
-| **Login Security** | TwoFactorAdminLogin plugin is blocked |
-| **Admin Setup** | Created from `CALMOS_ADMIN_*` variables |
-| **Compliance** | WCAG 2.0 and GDPR compliant |
-
-Sources: [README.md:55-57](README.md#L55-L57), [README.md:92-96](README.md#L92-L96)
-
-## Deployment and Environment
-
-The application runs within a Docker containerized environment. Initial setup relies on environment variables to configure core administrative credentials.
-
-### Installation Requirements
-The system requires a PHP-ready web server (Apache or Nginx) and a compatible database engine.
-
-*  **PHP**: Version ≥ 8.1.29 with `mbstring` and `PDO` drivers.
-*  **Database**: MySQL ≥ 8.0, PostgreSQL ≥ 14, MariaDB ≥ 10.3.38, or MSSQL ≥ 2019.
-*  **Architecture**: The published AWS ECR image is built for Linux ARM64.
-
-Sources: [README.md:104-110](README.md#L104-L110), [CALMOS-DEPLOYMENT.md](CALMOS-DEPLOYMENT.md)
-
-### Local Execution Procedure
-1.  Copy `.env.example` to `.env`.
-2.  Replace default passwords in the `.env` file.
-3.  Execute `docker compose up --build`.
-4.  Access the interface at `http://localhost:8090/admin`.
-
-Sources: [README.md:96-102](README.md#L96-L102)
-
-## Content Editing System
-
-The project includes CKEditor for content editing, using localized language files to manage the UI text. These files define mappings for common interface elements such as toolbars, buttons, and dialog messages.
+### Deployment Flow
+The following diagram illustrates the initialization process for a CALMOS deployment:
 
 ```mermaid
 flowchart TD
-    subgraph Assets
-        L1[en-gb.js]
-        L2[en-ca.js]
-    end
-    Editor[CKEditor Instance] --> AssetLoad[Load Language File]
-    AssetLoad --> L1
-    AssetLoad --> L2
-    L1 --> UI[Populate Toolbars/Labels]
+    Start[Start Stack] --> Env[Load Environment Variables]
+    Env --> AdminVars{CALMOS_ADMIN Variables Set?}
+    AdminVars -- Yes --> Create[Create Local Administrator]
+    AdminVars -- No --> Error[Initialization Error]
+    Create --> Login[Standard Auth Flow]
+    Login --> Blocked[Block TwoFactorAdminLogin]
+    Blocked --> Dashboard[Branded Purple Admin UI]
 ```
 
-The diagram illustrates how the editor leverages external language assets for its interface.
-Sources: [assets/packages/ckeditor/lang/en-gb.js](assets/packages/ckeditor/lang/en-gb.js), [assets/packages/ckeditor/lang/en-ca.js](assets/packages/ckeditor/lang/en-ca.js)
+This diagram shows how environment variables trigger the creation of a branded administrative environment.
+Sources: [README.md:115-124](README.md#L115-L124)
 
-### Summary
-The CALMOS deployment of LimeSurvey provides a standardized, clinically-branded survey environment. It prioritizes a specific visual identity through its purple theme and logo while enforcing a specific authentication policy by disabling two-factor login plugins in favor of standard credentials.
+### Environment Configuration
+| Option | Type | Description |
+| :--- | :--- | :--- |
+| `CALMOS_ADMIN_USER` | String | Sets the initial administrator username. |
+| `CALMOS_ADMIN_PW` | String | Sets the initial administrator password. |
+| Admin Theme | CSS/Assets | Applies the purple clinical learning visual style. |
+| TwoFactorAdminLogin | Plugin | Remains disabled/blocked in this fork. |
+
+Sources: [README.md:115-124](README.md#L115-L124)
+
+## Core System Requirements
+
+The platform operates on standard web server stacks but requires specific architectures for production images.
+
+### Minimal Infrastructure
+*  **PHP**: Requires version 8.1.29 or higher with mbstring and PDO drivers.
+*  **Database**: Supports MySQL 8.0+, PostgreSQL 14+, or MariaDB 10.3.38+.
+*  **Web Server**: Compatible with Apache 2.4 or Nginx 1.1.
+
+Sources: [README.md:132-136](README.md#L132-L136)
+
+### Production AWS ECR Setup
+The production environment uses specialized Amazon Elastic Container Registry (ECR) images.
+*  **Architecture**: Images target Linux ARM64.
+*  **Capacity**: Requires ARM64-compatible ECS, Fargate, or EC2 instances.
+
+Sources: [README.md:126-130](README.md#L126-L130)
+
+## Editor Localization
+
+The system integrates CKEditor for rich text survey creation. Localization files provide translated interface strings for global clinical researchers.
+
+| File Path | Language | Key Components Translated |
+| :--- | :--- | :--- |
+| `assets/packages/ckeditor/lang/th.js` | Thai | Application labels, common buttons, and help text. |
+| `assets/packages/ckeditor/lang/ja.js` | Japanese | UI elements for the rich text editor panel. |
+| `assets/packages/ckeditor/lang/ar.js` | Arabic | RTL (Right-to-Left) directionality and labels. |
+
+Sources: [assets/packages/ckeditor/lang/th.js:1-10](assets/packages/ckeditor/lang/th.js#L1-L10), [assets/packages/ckeditor/lang/ja.js:1-10](assets/packages/ckeditor/lang/ja.js#L1-L10), [assets/packages/ckeditor/lang/ar.js:1-10](assets/packages/ckeditor/lang/ar.js#L1-L10)
+
+## Local Development Setup
+
+You can run the branded stack locally using Docker. 
+
+1.  Clone the repository.
+2.  Copy `.env.example` to `.env`.
+3.  Modify `CALMOS_ADMIN_*` variables in the `.env` file.
+4.  Execute `docker compose up --build`.
+5.  Access the interface at `http://localhost:8090/admin`.
+
+Sources: [README.md:119-124](README.md#L119-L124)
+
+## Summary
+
+The CALMOS white-label features transform LimeSurvey into a clinical learning tool. By applying specific themes, logos, and security restrictions, the project maintains a consistent brand identity for the Clinical Adaptive Learning Model. Deployment relies on containerized ARM64 images for production stability.
